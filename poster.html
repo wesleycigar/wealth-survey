@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>木雷老师 - 家庭财富规划专家</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f0f0f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+        }
+        
+        .poster {
+            width: 375px;
+            height: 667px;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #1a365d 100%);
+            border-radius: 20px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(26, 54, 93, 0.3);
+        }
+        
+        .poster::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .poster::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #d4af37;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 36px;
+            height: 36px;
+            background: #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 3px solid #1a365d;
+        }
+        
+        .name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        
+        .title {
+            font-size: 16px;
+            color: #d4af37;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin-bottom: 30px;
+        }
+        
+        .benefits {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            color: #fff;
+            font-size: 15px;
+        }
+        
+        .benefit-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+        
+        .qr-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .qr-text {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+        
+        .qr-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #fff;
+            border-radius: 12px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 8px;
+        }
+        
+        .qr-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+        
+        .highlight {
+            color: #d4af37;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="avatar-container">
+            <img src="assets/avatar.jpg" alt="木雷老师" class="avatar">
+            <div class="badge">💎</div>
+        </div>
+        
+        <div class="name">木雷老师</div>
+        <div class="title">家庭财富规划专家</div>
+        
+        <div class="divider"></div>
+        
+        <div class="benefits">
+            <div class="benefit-item">
+                <div class="benefit-icon">📊</div>
+                <span>每周3份深度研究报告</span>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🎯</div>
+                <span>免费家庭财富安全诊断</span>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">💬</div>
+                <span>1对1专属咨询服务</span>
+            </div>
+        </div>
+        
+        <div class="qr-section">
+            <div class="qr-text">扫码进群，免费领取福利</div>
+            <div class="qr-placeholder">
+                <img src="assets/qrcode.jpg" alt="进群二维码" class="qr-img">
+            </div>
+        </div>
+        
+        <div class="footer">
+            限时免费 · 仅剩 <span class="highlight">50</span> 个名额
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>家庭财富安全诊断</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 微信分享SDK -->
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- 第0页：开场页 -->
+        <section class="page active" id="page-0">
+            <div class="hero">
+                <div class="logo">💎</div>
+                <h1 class="title">家庭财富安全诊断</h1>
+                <p class="subtitle">3分钟了解您的家庭财务健康状况</p>
+            </div>
+            
+            <div class="benefits">
+                <div class="benefit-item">
+                    <span class="icon">🎯</span>
+                    <span>家庭财务风险雷达图</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">✅</span>
+                    <span>资产配置健康评分</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">💡</span>
+                    <span>专属优化建议方案</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">🎁</span>
+                    <span>专家解读（限时免费）</span>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">3,286</span>
+                    <span class="stat-label">位家庭已完成</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">4.9</span>
+                    <span class="stat-label">平均满意度</span>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="startSurvey()">开始诊断</button>
+            
+            <p class="privacy-note">💙 您的信息将严格保密，仅用于生成诊断报告</p>
+        </section>
+
+        <!-- 进度条 -->
+        <div class="progress-container" id="progress-container" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-text" id="progress-text">1/7</span>
+        </div>
+
+        <!-- 第1页：基本信息 -->
+        <section class="page" id="page-1">
+            <h2 class="page-title">基础信息</h2>
+            
+            <div class="question">
+                <p class="question-text">1. 您的年龄段是？</p>
+                <div class="options">
+                    <div class="option-card" data-value="under30" onclick="selectOption(this, 'age')">
+                        <span class="option-icon">🌱</span>
+                        <span class="option-label">30岁以下</span>
+                    </div>
+                    <div class="option-card" data-value="30to40" onclick="selectOption(this, 'age')">
+                        <span class="option-icon">🌿</span>
+                        <span class="option-label">30-40岁</span>
+                    </div>
+                    <div class="option-card" data-value="40to50" onclick="selectOption(this, 'age')">
+                        <span class="option-icon">🌳</span>
+                        <span class="option-label">40-50岁</span>
+                    </div>
+                    <div class="option-card" data-value="over50" onclick="selectOption(this, 'age')">
+                        <span class="option-icon">🎋</span>
+                        <span class="option-label">50岁以上</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">2. 您所在的城市是？</p>
+                <div class="options">
+                    <div class="option-card" data-value="tier1" onclick="selectOption(this, 'city')">
+                        <span class="option-icon">🏙️</span>
+                        <span class="option-label">一线城市<br><small>北上广深</small></span>
+                    </div>
+                    <div class="option-card" data-value="newTier1" onclick="selectOption(this, 'city')">
+                        <span class="option-icon">🌆</span>
+                        <span class="option-label">新一线城市<br><small>杭州/成都/南京等</small></span>
+                    </div>
+                    <div class="option-card" data-value="tier2" onclick="selectOption(this, 'city')">
+                        <span class="option-icon">🏢</span>
+                        <span class="option-label">二线城市</span>
+                    </div>
+                    <div class="option-card" data-value="tier3" onclick="selectOption(this, 'city')">
+                        <span class="option-icon">🏘️</span>
+                        <span class="option-label">三线及以下</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-next" onclick="nextPage(1)" disabled>下一页</button>
+            <p class="page-hint">💡 这些信息帮助我们匹配更适合您的分析模型</p>
+        </section>
+
+        <!-- 第2页：收入评估 -->
+        <section class="page" id="page-2">
+            <h2 class="page-title">收入评估</h2>
+            
+            <div class="question">
+                <p class="question-text">3. 您家庭年收入范围是？（税前）</p>
+                <div class="options">
+                    <div class="option-card" data-value="under20" onclick="selectOption(this, 'income')">
+                        <span class="option-label">20万以下</span>
+                    </div>
+                    <div class="option-card" data-value="20to50" onclick="selectOption(this, 'income')">
+                        <span class="option-label">20-50万</span>
+                    </div>
+                    <div class="option-card" data-value="50to100" onclick="selectOption(this, 'income')">
+                        <span class="option-label">50-100万</span>
+                    </div>
+                    <div class="option-card" data-value="100to300" onclick="selectOption(this, 'income')">
+                        <span class="option-label">100-300万</span>
+                    </div>
+                    <div class="option-card" data-value="over300" onclick="selectOption(this, 'income')">
+                        <span class="option-label">300万以上</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">4. 您的收入来源主要是？（可多选）</p>
+                <div class="options multi-select">
+                    <div class="option-card" data-value="salary" onclick="toggleMultiSelect(this, 'incomeSource')">
+                        <span class="option-icon">💼</span>
+                        <span class="option-label">工资薪金</span>
+                    </div>
+                    <div class="option-card" data-value="business" onclick="toggleMultiSelect(this, 'incomeSource')">
+                        <span class="option-icon">🏪</span>
+                        <span class="option-label">企业经营/个体</span>
+                    </div>
+                    <div class="option-card" data-value="investment" onclick="toggleMultiSelect(this, 'incomeSource')">
+                        <span class="option-icon">📈</span>
+                        <span class="option-label">投资收益</span>
+                    </div>
+                    <div class="option-card" data-value="rental" onclick="toggleMultiSelect(this, 'incomeSource')">
+                        <span class="option-icon">🏠</span>
+                        <span class="option-label">房产租金</span>
+                    </div>
+                    <div class="option-card" data-value="passive" onclick="toggleMultiSelect(this, 'incomeSource')">
+                        <span class="option-icon">💎</span>
+                        <span class="option-label">其他被动收入</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-next" onclick="nextPage(2)" disabled>下一页</button>
+        </section>
+
+        <!-- 第3页：资产配置 -->
+        <section class="page" id="page-3">
+            <h2 class="page-title">资产配置</h2>
+            
+            <div class="question">
+                <p class="question-text">5. 您家庭总资产大约是多少？</p>
+                <div class="options">
+                    <div class="option-card" data-value="under100" onclick="selectOption(this, 'totalAsset')">
+                        <span class="option-label">100万以下</span>
+                    </div>
+                    <div class="option-card" data-value="100to500" onclick="selectOption(this, 'totalAsset')">
+                        <span class="option-label">100-500万</span>
+                    </div>
+                    <div class="option-card" data-value="500to1000" onclick="selectOption(this, 'totalAsset')">
+                        <span class="option-label">500-1000万</span>
+                    </div>
+                    <div class="option-card" data-value="1000to3000" onclick="selectOption(this, 'totalAsset')">
+                        <span class="option-label">1000-3000万</span>
+                    </div>
+                    <div class="option-card" data-value="over3000" onclick="selectOption(this, 'totalAsset')">
+                        <span class="option-label">3000万以上</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">6. 您的房产占总资产比例是？</p>
+                <div class="options">
+                    <div class="option-card" data-value="over70" onclick="selectOption(this, 'propertyRatio')">
+                        <span class="option-icon">🏠</span>
+                        <span class="option-label">超过70%</span>
+                    </div>
+                    <div class="option-card" data-value="50to70" onclick="selectOption(this, 'propertyRatio')">
+                        <span class="option-icon">🏠🏠</span>
+                        <span class="option-label">50%-70%</span>
+                    </div>
+                    <div class="option-card" data-value="30to50" onclick="selectOption(this, 'propertyRatio')">
+                        <span class="option-icon">🏠💼</span>
+                        <span class="option-label">30%-50%</span>
+                    </div>
+                    <div class="option-card" data-value="under30" onclick="selectOption(this, 'propertyRatio')">
+                        <span class="option-icon">💼</span>
+                        <span class="option-label">30%以下</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-next" onclick="nextPage(3)" disabled>下一页</button>
+        </section>
+
+        <!-- 第4页：风险测评 -->
+        <section class="page" id="page-4">
+            <h2 class="page-title">风险测评</h2>
+            
+            <div class="question">
+                <p class="question-text">7. 如果股市下跌20%，您会？</p>
+                <div class="options">
+                    <div class="option-card" data-value="panic" onclick="selectOption(this, 'marketReaction')">
+                        <span class="option-icon">😰</span>
+                        <span class="option-label">恐慌性抛售</span>
+                    </div>
+                    <div class="option-card" data-value="reduce" onclick="selectOption(this, 'marketReaction')">
+                        <span class="option-icon">😟</span>
+                        <span class="option-label">适当减仓</span>
+                    </div>
+                    <div class="option-card" data-value="hold" onclick="selectOption(this, 'marketReaction')">
+                        <span class="option-icon">😐</span>
+                        <span class="option-label">持有观望</span>
+                    </div>
+                    <div class="option-card" data-value="buy" onclick="selectOption(this, 'marketReaction')">
+                        <span class="option-icon">😎</span>
+                        <span class="option-label">逢低加仓</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">8. 您的应急备用金可以支撑多久？</p>
+                <div class="options">
+                    <div class="option-card" data-value="under1" onclick="selectOption(this, 'emergencyFund')">
+                        <span class="option-icon">⚠️</span>
+                        <span class="option-label">不到1个月</span>
+                    </div>
+                    <div class="option-card" data-value="1to3" onclick="selectOption(this, 'emergencyFund')">
+                        <span class="option-icon">💧</span>
+                        <span class="option-label">1-3个月</span>
+                    </div>
+                    <div class="option-card" data-value="3to6" onclick="selectOption(this, 'emergencyFund')">
+                        <span class="option-icon">💧💧</span>
+                        <span class="option-label">3-6个月</span>
+                    </div>
+                    <div class="option-card" data-value="6to12" onclick="selectOption(this, 'emergencyFund')">
+                        <span class="option-icon">💧💧💧</span>
+                        <span class="option-label">6-12个月</span>
+                    </div>
+                    <div class="option-card" data-value="over12" onclick="selectOption(this, 'emergencyFund')">
+                        <span class="option-icon">🛡️</span>
+                        <span class="option-label">1年以上</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-next" onclick="nextPage(4)" disabled>下一页</button>
+        </section>
+
+        <!-- 第5页：保险配置 -->
+        <section class="page" id="page-5">
+            <h2 class="page-title">保险配置</h2>
+            
+            <div class="question">
+                <p class="question-text">9. 您目前的保险配置情况？（可多选）</p>
+                <div class="options multi-select">
+                    <div class="option-card" data-value="none" onclick="toggleMultiSelect(this, 'insurance')">
+                        <span class="option-icon">❌</span>
+                        <span class="option-label">无任何商业保险</span>
+                    </div>
+                    <div class="option-card" data-value="social" onclick="toggleMultiSelect(this, 'insurance')">
+                        <span class="option-icon">🏛️</span>
+                        <span class="option-label">仅有社保</span>
+                    </div>
+                    <div class="option-card" data-value="critical" onclick="toggleMultiSelect(this, 'insurance')">
+                        <span class="option-icon">🛡️</span>
+                        <span class="option-label">重疾险</span>
+                    </div>
+                    <div class="option-card" data-value="medical" onclick="toggleMultiSelect(this, 'insurance')">
+                        <span class="option-icon">🏥</span>
+                        <span class="option-label">医疗险/百万医疗</span>
+                    </div>
+                    <div class="option-card" data-value="life" onclick="toggleMultiSelect(this, 'insurance')">
+                        <span class="option-icon">👨‍👩‍👧</span>
+                        <span class="option-label">寿险</span>
+                    </div>
+                    <div class="option-card" data-value="accident" onclick="toggleMultiSelect(this, 'insurance')">
+                        <span class="option-icon">⚡</span>
+                        <span class="option-label">意外险</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">10. 家庭主要收入来源者寿险保额？</p>
+                <div class="options">
+                    <div class="option-card" data-value="none" onclick="selectOption(this, 'lifeInsurance')">
+                        <span class="option-icon">⚠️</span>
+                        <span class="option-label">没有配置</span>
+                    </div>
+                    <div class="option-card" data-value="low" onclick="selectOption(this, 'lifeInsurance')">
+                        <span class="option-icon">📉</span>
+                        <span class="option-label">不足3倍年收入</span>
+                    </div>
+                    <div class="option-card" data-value="medium" onclick="selectOption(this, 'lifeInsurance')">
+                        <span class="option-icon">📊</span>
+                        <span class="option-label">3-5倍年收入</span>
+                    </div>
+                    <div class="option-card" data-value="high" onclick="selectOption(this, 'lifeInsurance')">
+                        <span class="option-icon">📈</span>
+                        <span class="option-label">超过5倍年收入</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-next" onclick="nextPage(5)" disabled>下一页</button>
+        </section>
+
+        <!-- 第6页：负债评估 -->
+        <section class="page" id="page-6">
+            <h2 class="page-title">负债评估</h2>
+            
+            <div class="question">
+                <p class="question-text">11. 您家庭目前的负债情况是？</p>
+                <div class="options">
+                    <div class="option-card" data-value="noDebt" onclick="selectOption(this, 'debt')">
+                        <span class="option-icon">✨</span>
+                        <span class="option-label">无负债</span>
+                    </div>
+                    <div class="option-card" data-value="mortgageLow" onclick="selectOption(this, 'debt')">
+                        <span class="option-icon">🏠</span>
+                        <span class="option-label">房贷月供&lt;收入30%</span>
+                    </div>
+                    <div class="option-card" data-value="mortgageMedium" onclick="selectOption(this, 'debt')">
+                        <span class="option-icon">🏠🏠</span>
+                        <span class="option-label">房贷月供30-50%</span>
+                    </div>
+                    <div class="option-card" data-value="mortgageHigh" onclick="selectOption(this, 'debt')">
+                        <span class="option-icon">⚠️</span>
+                        <span class="option-label">房贷月供&gt;50%</span>
+                    </div>
+                    <div class="option-card" data-value="otherDebt" onclick="selectOption(this, 'debt')">
+                        <span class="option-icon">💳</span>
+                        <span class="option-label">还有其他贷款</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-next" onclick="nextPage(6)" disabled>下一页</button>
+        </section>
+
+        <!-- 第7页：家庭状况 -->
+        <section class="page" id="page-7">
+            <h2 class="page-title">家庭状况</h2>
+            
+            <div class="question">
+                <p class="question-text">12. 您的家庭结构是？</p>
+                <div class="options">
+                    <div class="option-card" data-value="single" onclick="selectOption(this, 'family')">
+                        <span class="option-icon">🧑</span>
+                        <span class="option-label">单身</span>
+                    </div>
+                    <div class="option-card" data-value="marriedNoChild" onclick="selectOption(this, 'family')">
+                        <span class="option-icon">👫</span>
+                        <span class="option-label">已婚无子女</span>
+                    </div>
+                    <div class="option-card" data-value="married1Child" onclick="selectOption(this, 'family')">
+                        <span class="option-icon">👨‍👩‍👧</span>
+                        <span class="option-label">已婚有1个子女</span>
+                    </div>
+                    <div class="option-card" data-value="married2Plus" onclick="selectOption(this, 'family')">
+                        <span class="option-icon">👨‍👩‍👧‍👦</span>
+                        <span class="option-label">已婚有2个及以上子女</span>
+                    </div>
+                    <div class="option-card" data-value="singleParent" onclick="selectOption(this, 'family')">
+                        <span class="option-icon">👩‍👧</span>
+                        <span class="option-label">单亲家庭</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">13. 您最担心的财务风险？（可多选）</p>
+                <div class="options multi-select">
+                    <div class="option-card" data-value="health" onclick="toggleMultiSelect(this, 'worries')">
+                        <span class="option-icon">🏥</span>
+                        <span class="option-label">家人生大病</span>
+                    </div>
+                    <div class="option-card" data-value="job" onclick="toggleMultiSelect(this, 'worries')">
+                        <span class="option-icon">💼</span>
+                        <span class="option-label">失业/收入中断</span>
+                    </div>
+                    <div class="option-card" data-value="investment" onclick="toggleMultiSelect(this, 'worries')">
+                        <span class="option-icon">📉</span>
+                        <span class="option-label">投资亏损</span>
+                    </div>
+                    <div class="option-card" data-value="retirement" onclick="toggleMultiSelect(this, 'worries')">
+                        <span class="option-icon">👴</span>
+                        <span class="option-label">养老储备不足</span>
+                    </div>
+                    <div class="option-card" data-value="education" onclick="toggleMultiSelect(this, 'worries')">
+                        <span class="option-icon">🎓</span>
+                        <span class="option-label">子女教育金不够</span>
+                    </div>
+                    <div class="option-card" data-value="inheritance" onclick="toggleMultiSelect(this, 'worries')">
+                        <span class="option-icon">📜</span>
+                        <span class="option-label">财产传承问题</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-submit" onclick="submitSurvey()" disabled>生成诊断报告</button>
+        </section>
+
+        <!-- 加载页 -->
+        <section class="page" id="page-loading">
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">正在分析您的财务数据...</p>
+                <div class="loading-steps">
+                    <p id="step-1" class="step">📊 正在生成风险雷达图...</p>
+                    <p id="step-2" class="step">💡 正在定制优化方案...</p>
+                    <p id="step-3" class="step">📝 正在生成专属报告...</p>
+                </div>
+                <p class="loading-time">预计需要 30 秒</p>
+            </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section class="page" id="page-result">
+            <div class="result-header">
+                <div class="expert-avatar">
+                    <img src="assets/avatar.jpg" alt="木雷老师" class="avatar-img">
+                    <div class="expert-badge">💎</div>
+                </div>
+                <h2 class="result-title">您的诊断报告已生成！</h2>
+                <p class="expert-name">木雷老师 · 家庭财富规划专家</p>
+                <p class="result-date">诊断日期：<span id="result-date"></span></p>
+            </div>
+            
+            <div class="score-card">
+                <div class="score-circle">
+                    <span class="score-number" id="total-score">0</span>
+                    <span class="score-total">/100</span>
+                </div>
+                <p class="score-level" id="score-level">评估中...</p>
+            </div>
+            
+            <div class="radar-section">
+                <h3>风险雷达图</h3>
+                <canvas id="radarChart"></canvas>
+                <div class="risk-summary" id="risk-summary"></div>
+            </div>
+            
+            <div class="dimension-scores" id="dimension-scores">
+                <!-- 动态生成 -->
+            </div>
+            
+            <div class="findings-section">
+                <h3>🔍 诊断发现</h3>
+                <div id="findings-content"></div>
+            </div>
+            
+            <div class="suggestions-section">
+                <h3>💡 优化建议</h3>
+                <div id="suggestions-content"></div>
+            </div>
+            
+            <div class="action-section">
+                <h3>🎁 专属福利</h3>
+                <div class="benefits-list">
+                    <div class="benefit-item-result">✅ 《家庭财富安全诊断报告》完整版</div>
+                    <div class="benefit-item-result">✅ 《2026家庭资产配置指南》电子书</div>
+                    <div class="benefit-item-result">✅ 木雷老师免费咨询资格（15分钟）</div>
+                </div>
+                <button class="btn-wechat" onclick="addWechat()">📲 加微信领完整报告</button>
+                <button class="btn-share" onclick="shareReport()">↗️ 分享给朋友</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
